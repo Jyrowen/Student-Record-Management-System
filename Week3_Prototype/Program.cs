@@ -1,17 +1,25 @@
+﻿using System;
+using System.Windows.Forms;
+
 namespace Week3_Prototype
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            AppLogger.Log("INFO", "Application started.");
+
+            using var login = new LoginForm();
+
+            if (login.ShowDialog() == DialogResult.OK)
+            {
+                Application.Run(
+                    new Form1(login.SignedInUsername));
+                AppLogger.Log("INFO", "Application closed.");
+            }
         }
     }
 }
+
