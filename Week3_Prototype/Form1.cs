@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -11,6 +11,16 @@ namespace Week3_Prototype
             new StudentRepository();
 
         private int selectedId = -1;
+
+        private string signedInUsername = string.Empty;
+
+        public Form1(string username) : this()
+        {
+            signedInUsername = username;
+
+            Text = "Student Record Management System"
+                + " | Signed in: " + signedInUsername;
+        }
 
         public Form1()
         {
@@ -28,6 +38,8 @@ namespace Week3_Prototype
                     SetStatus("Database connected successfully.");
                 });
             };
+
+            InitializeFileFeatures();
         }
 
         private bool ValidateInput(out int year)
@@ -79,7 +91,7 @@ namespace Week3_Prototype
             return true;
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object? sender, EventArgs e)
         {
             if (!ValidateInput(out int year))
                 return;
@@ -94,6 +106,8 @@ namespace Week3_Prototype
                 );
 
                 int affected = repository.Add(student);
+                if (affected == 1)
+                    SaveCourseValue(student.Course);
 
                 RefreshRecords();
                 ClearInputs();
@@ -105,7 +119,7 @@ namespace Week3_Prototype
             });
         }
 
-        private void btnRead_Click(object sender, EventArgs e)
+        private void btnRead_Click(object? sender, EventArgs e)
         {
             ExecuteDatabaseAction(() =>
             {
@@ -115,7 +129,7 @@ namespace Week3_Prototype
             });
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void btnUpdate_Click(object? sender, EventArgs e)
         {
             if (selectedId == -1)
             {
@@ -136,6 +150,8 @@ namespace Week3_Prototype
                 );
 
                 int affected = repository.Update(student);
+                if (affected == 1)
+                    SaveCourseValue(student.Course);
 
                 RefreshRecords();
                 ClearInputs();
@@ -147,7 +163,7 @@ namespace Week3_Prototype
             });
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void btnDelete_Click(object? sender, EventArgs e)
         {
             if (selectedId == -1)
             {
@@ -184,7 +200,7 @@ namespace Week3_Prototype
         }
 
         private void dgvStudents_CellClick(
-            object sender, DataGridViewCellEventArgs e)
+            object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
@@ -193,7 +209,7 @@ namespace Week3_Prototype
         }
 
         private void dgvStudents_SelectionChanged(
-            object sender, EventArgs e)
+            object? sender, EventArgs e)
         {
             LoadSelectedStudent();
         }
@@ -226,25 +242,25 @@ namespace Week3_Prototype
         {
             dgvStudents.DataSource = repository.GetAll();
 
-            dgvStudents.Columns["StudentId"].HeaderText =
+            dgvStudents.Columns["StudentId"]!.HeaderText =
                 "ID";
 
-            dgvStudents.Columns["FullName"].HeaderText =
+            dgvStudents.Columns["FullName"]!.HeaderText =
                 "Full Name";
 
-            dgvStudents.Columns["Course"].HeaderText =
+            dgvStudents.Columns["Course"]!.HeaderText =
                 "Course";
 
-            dgvStudents.Columns["YearLevel"].HeaderText =
+            dgvStudents.Columns["YearLevel"]!.HeaderText =
                 "Year Level";
 
             dgvStudents.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
-            dgvStudents.Columns["StudentId"].FillWeight = 15;
-            dgvStudents.Columns["FullName"].FillWeight = 45;
-            dgvStudents.Columns["Course"].FillWeight = 25;
-            dgvStudents.Columns["YearLevel"].FillWeight = 15;
+            dgvStudents.Columns["StudentId"]!.FillWeight = 15;
+            dgvStudents.Columns["FullName"]!.FillWeight = 45;
+            dgvStudents.Columns["Course"]!.FillWeight = 25;
+            dgvStudents.Columns["YearLevel"]!.FillWeight = 15;
 
             ClearInputs();
         }
@@ -288,6 +304,7 @@ namespace Week3_Prototype
             }
             catch (SqlException)
             {
+                AppLogger.Log("ERROR", "Database operation failed. Username: " + signedInUsername);
                 ShowWarning(
                     "Database operation failed. " +
                     "Please check the database connection " +
@@ -295,6 +312,7 @@ namespace Week3_Prototype
             }
             catch (InvalidOperationException)
             {
+                AppLogger.Log("ERROR", "Invalid database operation. Username: " + signedInUsername);
                 ShowWarning(
                     "Unable to complete the database operation. " +
                     "Please check the database configuration.");
@@ -308,3 +326,6 @@ namespace Week3_Prototype
         }
     }
 }
+
+
+

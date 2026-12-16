@@ -155,3 +155,64 @@ week4-submission branch.
 
 This application was developed for educational purposes
 as part of the ITELEC2 C# Language course.
+---
+
+## Week 6 Release - Version 1.1.0
+
+### New Features
+
+- Multi-form login and first-time account creation.
+- PBKDF2-SHA256 password hashing with 600,000 iterations.
+- Random 16-byte salts and 32-byte password hashes.
+- Parameterized SQL authentication and CRUD operations.
+- Persistent course settings stored in AppData.
+- CSV export with proper comma and quotation handling.
+- Visible application version.
+- Application activity and error logging.
+- Friendly file and database error messages.
+
+### Database Setup
+
+For a fresh database, execute DatabaseSetup.sql,
+followed by DatabaseUpgrade_Week6.sql.
+
+Existing Week 5 installations require the Week 6
+database upgrade script.
+
+Create an initial account during the first launch.
+No default password is supplied.
+
+### Local Application Files
+
+Settings and application logs are stored under:
+
+`%APPDATA%\StudentRecordManagementSystem`
+
+### Verified Tests
+
+- Successful and unsuccessful authentication.
+- Login cancellation and application exit.
+- Salt and password hash storage.
+- Settings persistence and restoration.
+- CSV export and Microsoft Excel compatibility.
+- Failed-login and failed-save logging.
+- Recovery after a controlled file-access error.
+- Student record creation, reading, updating and deletion.
+
+### Development Requirements
+
+- Windows
+- Visual Studio with .NET desktop development workload
+- .NET 10 Windows Desktop Runtime
+- SQL Server Express LocalDB
+
+### Security Scope
+
+This academic desktop application uses a local database
+and application-level authentication. Local administrators
+and database owners retain access to their environment.
+
+### Deployment Status
+
+ClickOnce installation and update verification are pending.
+

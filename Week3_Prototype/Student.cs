@@ -5,8 +5,8 @@ namespace Week3_Prototype
     public class Student
     {
         public int StudentId { get; private set; }
-        public string FullName { get; private set; }
-        public string Course { get; private set; }
+        public string FullName { get; private set; } = string.Empty;
+        public string Course { get; private set; } = string.Empty;
         public int YearLevel { get; private set; }
 
         public Student(int studentId, string fullName,
