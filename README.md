@@ -1,4 +1,4 @@
-# Student Record Management System
+﻿# Student Record Management System
 
 ## Developer
 
@@ -51,7 +51,7 @@ design improvements.
 ## Installation and Setup
 
 1. Clone or download this GitHub repository.
-2. Open the Week3_Prototype solution in Visual Studio.
+2. Open the StudentRecordManagementSystem.slnx solution in Visual Studio.
 3. Restore the required NuGet packages.
 4. Open View > SQL Server Object Explorer.
 5. Connect to (localdb)\MSSQLLocalDB.
@@ -261,4 +261,5 @@ Initialize the database before launching on a new Windows account or computer.
 ### Maintenance and Rollback
 
 Versioned deployment archives and the Week 5 database backup are retained. If an update fails, investigate application logs, preserve current data, and recover using the previous verified release where appropriate.
+
 
