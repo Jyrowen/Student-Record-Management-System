@@ -216,3 +216,49 @@ and database owners retain access to their environment.
 
 ClickOnce installation and update verification are pending.
 
+
+## Week 6 Deployment and Maintenance
+
+### Release History
+
+| Version | Description |
+|---|---|
+| 1.1.0 | Secure login, AppData settings, CSV reporting, version display, logging, and initial ClickOnce deployment |
+| 1.1.1 | Visible version in the window title and verified automatic ClickOnce update |
+
+### Deployment Verification
+
+- Release build completed successfully.
+- ClickOnce installation verified outside Visual Studio.
+- Installed application launched from the Windows Start menu.
+- Automatic update from 1.1.0 to 1.1.1 completed silently.
+- Existing login credentials, four test student records, and saved settings were preserved.
+- CSV export verified using Microsoft Excel.
+
+### Security Maintenance
+
+Microsoft.Bcl.Cryptography was updated from 10.0.15 to 10.0.16 after a high-severity dependency vulnerability was detected. The subsequent NuGet vulnerability scan passed.
+
+### Installation Requirements
+
+- Windows x64
+- Compatible .NET 10 Desktop Runtime
+- SQL Server LocalDB
+- DatabaseSetup.sql
+- DatabaseUpgrade_Week6.sql
+
+Initialize the database before launching on a new Windows account or computer.
+
+### Known Limitations
+
+- Deployment and automatic updating were verified using the current Windows account.
+- Separate-account or second-computer installation remains unverified.
+- The ClickOnce update source is a local public documents folder.
+- ClickOnce manifests are unsigned for academic testing.
+- The machine-wide .NET runtime security update remains pending.
+- LocalDB is intended for local academic use, not production multi-user deployment.
+
+### Maintenance and Rollback
+
+Versioned deployment archives and the Week 5 database backup are retained. If an update fails, investigate application logs, preserve current data, and recover using the previous verified release where appropriate.
+
